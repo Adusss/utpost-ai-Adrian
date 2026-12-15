@@ -15,11 +15,12 @@ _Fylls i under labben, en rad i taget. Det här är det ni visar vid avcheckning
 | A · Redigera anteckningar | `draft` sätts först efter att bilderna hämtats.                      | Oavgjord                | Behöver kontrollera hur fel vid bildhämtning hanteras och om anteckningar riskerar att skrivas över. |
 | A · Redigera anteckningar | Sparstatus återställs inte när användaren redigerar igen.            | Träff                   | Gränssnittet kan visa ”Sparat” trots att det finns nya osparade ändringar.                           |
 | A · Redigera anteckningar | Textfältet saknar tillgänglig etikett och status saknar `aria-live`. | Träff                   | Det försämrar tillgängligheten för användare som använder hjälpmedel.                                |
+| B · Total och sortering   | list.sort() muterar originalarrayen.                                 | Träff                   | AI upptäckte sidoeffekten och att sorteringen inte återställer ursprungsordningen.                   |
+| B · Total och sortering   | Klick direkt på <th> saknar tangentbordstillgänglighet.              | Träff                   | AI upptäckte att rubriken inte är fokuserbar och rekommenderade en knapp med aria-sort.              |
 
 **Det vi hittade i PR B som modellen inte tog upp:**
-list.sort() ändrar den ursprungliga arrayen från GraphQL-resultatet. En kopia bör sorteras för att undvika sidoeffekter.
 
-Sorteringen aktiveras genom klick på <th>, men saknar tangentbordstillgänglig interaktion. En knapp bör användas i tabellrubriken.
+Inga ytterligare problem hittades utöver de två punkter som AI-granskningen identifierade
 
 ## 2. Testgenereringen
 
